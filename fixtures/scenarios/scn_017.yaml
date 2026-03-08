@@ -1,0 +1,20 @@
+scenario_id: SCN-017
+name: Adverse Weather with Partial Clearance
+dimension_mission_approach: direct_routing
+dimension_atmospheric: adverse_weather
+dimension_asset_availability: full
+dimension_clearance_status: partial_clearance
+pip_fixture: transatlantic_standard
+anomalies:
+- type: WEATHER_DIVERT
+  leg_index: 0
+  magnitude: 0.5
+  trigger_at_pct: 0.8
+- type: GROUND_DELAY
+  leg_index: 0
+  magnitude: 1.5
+  trigger_at_pct: 0.0
+expected_outcomes:
+  mission_success: true
+  max_total_flight_hours: 20.0
+  min_payload_delivered_pct: 0.95

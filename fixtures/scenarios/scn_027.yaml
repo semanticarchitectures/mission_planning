@@ -1,0 +1,16 @@
+scenario_id: SCN-027
+name: Light Cargo Express - Maximum Tailwind
+dimension_mission_approach: direct_routing
+dimension_atmospheric: favorable_tailwind
+dimension_asset_availability: full
+dimension_clearance_status: pre_cleared
+pip_fixture: transatlantic_light
+anomalies:
+- type: TAILWIND
+  leg_index: 0
+  magnitude: 3.0
+  trigger_at_pct: 0.1
+expected_outcomes:
+  mission_success: true
+  max_total_flight_hours: 10.0
+  min_payload_delivered_pct: 0.99

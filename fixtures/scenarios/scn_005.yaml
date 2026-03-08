@@ -1,0 +1,15 @@
+scenario_id: "SCN-005"
+description: "Light payload - C17 direct routing feasible"
+run_matrix:
+  mission_approach: "direct_routing"
+  atmospheric_condition: "clear"
+  asset_availability: "full_fleet"
+  clearance_status: "all_valid"
+pip_fixture: "fixtures/pip/transatlantic_light.json"
+anomalies: []
+acceptance_criteria:
+  mos:
+    payload_delivered: true
+    mission_abort: false
+  mop:
+    min_fuel_remaining_lbs: 10000

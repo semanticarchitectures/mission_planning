@@ -1,0 +1,12 @@
+scenario_id: "SCN-015"
+name: "Light Cargo Express - C5 High Priority"
+dimension_mission_approach: "direct_routing"
+dimension_atmospheric: "standard"
+dimension_asset_availability: "c5_only"
+dimension_clearance_status: "pre_cleared"
+pip_fixture: "transatlantic_light"
+anomalies: []
+expected_outcomes:
+  mission_success: true
+  max_total_flight_hours: 14.0
+  min_payload_delivered_pct: 0.99

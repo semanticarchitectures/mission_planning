@@ -1,0 +1,12 @@
+scenario_id: SCN-020
+name: Maximum Payload Stress Test - C5
+dimension_mission_approach: direct_routing
+dimension_atmospheric: standard
+dimension_asset_availability: full
+dimension_clearance_status: pre_cleared
+pip_fixture: transatlantic_standard
+anomalies: []
+expected_outcomes:
+  mission_success: true
+  max_total_flight_hours: 14.0
+  min_payload_delivered_pct: 0.99

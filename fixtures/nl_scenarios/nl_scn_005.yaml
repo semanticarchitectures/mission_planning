@@ -1,0 +1,12 @@
+scenario_id: NL-SCN-005
+name: FRAGORD Request via NL
+description: Planner requests a replan via NL, triggering FRAGORD pipeline
+turns:
+  - role: planner
+    text: "We need to replan - the departure time has moved to 1200Z"
+    expected_intent: REQUEST_FRAGORD
+    expect_pending: true
+  - role: planner
+    text: "yes, proceed with the fragord"
+    expected_intent: CONFIRM_ACTION
+    expect_action_executed: true

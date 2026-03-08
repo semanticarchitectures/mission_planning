@@ -1,0 +1,16 @@
+scenario_id: "SCN-002"
+description: "Standard transatlantic - C17 with fuel stop"
+run_matrix:
+  mission_approach: "fuel_stop"
+  atmospheric_condition: "clear"
+  asset_availability: "full_fleet"
+  clearance_status: "all_valid"
+pip_fixture: "fixtures/pip/transatlantic_standard.json"
+anomalies: []
+acceptance_criteria:
+  mos:
+    payload_delivered: true
+    mission_abort: false
+  moe:
+    fuel_stop_achieved: true
+    crew_rest_compliant: true

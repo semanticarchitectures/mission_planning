@@ -1,0 +1,16 @@
+scenario_id: "SCN-007"
+name: "C-5 Engine Degradation Mid-Atlantic"
+dimension_mission_approach: "direct_routing"
+dimension_atmospheric: "standard"
+dimension_asset_availability: "degraded_asset"
+dimension_clearance_status: "pre_cleared"
+pip_fixture: "transatlantic_standard"
+anomalies:
+  - type: ENGINE_DEGRADATION
+    leg_index: 0
+    magnitude: 1.5
+    trigger_at_pct: 0.5
+expected_outcomes:
+  mission_success: true
+  max_total_flight_hours: 16.0
+  min_payload_delivered_pct: 0.95

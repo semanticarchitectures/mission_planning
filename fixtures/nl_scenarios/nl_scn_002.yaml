@@ -1,0 +1,12 @@
+scenario_id: NL-SCN-002
+name: COA Query - Fuel Stop Rationale
+description: Planner asks why a fuel stop was chosen
+turns:
+  - role: planner
+    text: "Why was Lajes selected as a fuel stop?"
+    expected_intent: QUERY_COA
+    expect_pending: false
+  - role: planner
+    text: "What is the summary of the current plan?"
+    expected_intent: REQUEST_SUMMARY
+    expect_pending: false

@@ -1,0 +1,17 @@
+scenario_id: "SCN-001"
+description: "Standard transatlantic airlift - C5 direct routing"
+run_matrix:
+  mission_approach: "direct_routing"
+  atmospheric_condition: "clear"
+  asset_availability: "full_fleet"
+  clearance_status: "all_valid"
+pip_fixture: "fixtures/pip/transatlantic_standard.json"
+anomalies: []
+acceptance_criteria:
+  mos:
+    payload_delivered: true
+    mission_abort: false
+  moe:
+    crew_rest_compliant: true
+  mop:
+    min_fuel_remaining_lbs: 5000

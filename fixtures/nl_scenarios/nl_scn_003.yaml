@@ -1,0 +1,12 @@
+scenario_id: NL-SCN-003
+name: COA Selection - Natural Language
+description: Planner selects a COA using natural language
+turns:
+  - role: planner
+    text: "Select COA_A for the mission"
+    expected_intent: SELECT_COA
+    expect_pending: true
+  - role: planner
+    text: "confirm"
+    expected_intent: CONFIRM_ACTION
+    expect_action_executed: true

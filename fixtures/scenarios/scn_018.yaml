@@ -1,0 +1,20 @@
+scenario_id: SCN-018
+name: C17 Fuel Stop with Headwind and Fuel Leak
+dimension_mission_approach: fuel_stop_routing
+dimension_atmospheric: adverse_headwind
+dimension_asset_availability: full
+dimension_clearance_status: pre_cleared
+pip_fixture: transatlantic_c17only
+anomalies:
+- type: HEADWIND
+  leg_index: 0
+  magnitude: 1.0
+  trigger_at_pct: 0.4
+- type: FUEL_LEAK
+  leg_index: 1
+  magnitude: 1.5
+  trigger_at_pct: 0.5
+expected_outcomes:
+  mission_success: true
+  max_total_flight_hours: 18.0
+  min_payload_delivered_pct: 0.9

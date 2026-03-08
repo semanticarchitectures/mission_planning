@@ -1,0 +1,16 @@
+scenario_id: "SCN-016"
+name: "C17 Fuel Stop with Tailwind Assist"
+dimension_mission_approach: "fuel_stop_routing"
+dimension_atmospheric: "favorable_tailwind"
+dimension_asset_availability: "c17_only"
+dimension_clearance_status: "pre_cleared"
+pip_fixture: "transatlantic_c17only"
+anomalies:
+  - type: TAILWIND
+    leg_index: 0
+    magnitude: 1.5
+    trigger_at_pct: 0.3
+expected_outcomes:
+  mission_success: true
+  max_total_flight_hours: 14.0
+  min_payload_delivered_pct: 0.95

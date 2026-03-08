@@ -1,0 +1,20 @@
+scenario_id: SCN-028
+name: Worst Case - Headwind Plus Ground Delay on Fuel Stop Route
+dimension_mission_approach: fuel_stop_routing
+dimension_atmospheric: adverse_headwind
+dimension_asset_availability: full
+dimension_clearance_status: pre_cleared
+pip_fixture: transatlantic_c17only
+anomalies:
+- type: HEADWIND
+  leg_index: 0
+  magnitude: 2.0
+  trigger_at_pct: 0.2
+- type: GROUND_DELAY
+  leg_index: 0
+  magnitude: 3.0
+  trigger_at_pct: 0.0
+expected_outcomes:
+  mission_success: true
+  max_total_flight_hours: 22.0
+  min_payload_delivered_pct: 0.9

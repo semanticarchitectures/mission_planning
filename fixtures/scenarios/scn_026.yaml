@@ -1,0 +1,20 @@
+scenario_id: SCN-026
+name: Fuel Stop with Degraded Asset and Partial Clearance
+dimension_mission_approach: fuel_stop_routing
+dimension_atmospheric: standard
+dimension_asset_availability: degraded_asset
+dimension_clearance_status: partial_clearance
+pip_fixture: transatlantic_c17only
+anomalies:
+- type: GROUND_DELAY
+  leg_index: 0
+  magnitude: 1.5
+  trigger_at_pct: 0.0
+- type: ENGINE_DEGRADATION
+  leg_index: 0
+  magnitude: 0.5
+  trigger_at_pct: 0.7
+expected_outcomes:
+  mission_success: true
+  max_total_flight_hours: 18.0
+  min_payload_delivered_pct: 0.9

@@ -1,0 +1,13 @@
+scenario_id: NL-SCN-004
+name: Confirm-Before-Commit - Cancellation
+description: Planner initiates change then cancels
+turns:
+  - role: planner
+    text: "Change payload weight to 120000 lbs"
+    expected_intent: UPDATE_PIP
+    expect_pending: true
+  - role: planner
+    text: "cancel"
+    expected_intent: REJECT_ACTION
+    expect_action_executed: false
+    expect_pending: false

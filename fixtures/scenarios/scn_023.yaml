@@ -1,0 +1,20 @@
+scenario_id: SCN-023
+name: C17 Fuel Stop - Headwind with Degraded Aircraft
+dimension_mission_approach: fuel_stop_routing
+dimension_atmospheric: adverse_headwind
+dimension_asset_availability: degraded_asset
+dimension_clearance_status: pre_cleared
+pip_fixture: transatlantic_c17only
+anomalies:
+- type: HEADWIND
+  leg_index: 0
+  magnitude: 1.5
+  trigger_at_pct: 0.3
+- type: ENGINE_DEGRADATION
+  leg_index: 1
+  magnitude: 0.5
+  trigger_at_pct: 0.4
+expected_outcomes:
+  mission_success: true
+  max_total_flight_hours: 20.0
+  min_payload_delivered_pct: 0.9

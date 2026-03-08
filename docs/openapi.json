@@ -1,0 +1,4074 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Mission Planning API",
+    "description": "AI-assisted airlift mission planning \u2014 Phase 6",
+    "version": "0.6.0"
+  },
+  "paths": {
+    "/api/v1/sessions": {
+      "post": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Create Session",
+        "description": "Create a new planning session from a PIP.",
+        "operationId": "create_session_api_v1_sessions_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanningInitiationPackage-Input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanningSession"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "List Sessions",
+        "description": "List planning sessions.",
+        "operationId": "list_sessions_api_v1_sessions_get",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Status"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response List Sessions Api V1 Sessions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}": {
+      "get": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Get Session",
+        "description": "Retrieve a planning session.",
+        "operationId": "get_session_api_v1_sessions__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanningSession"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/pip": {
+      "get": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Get Session Pip",
+        "description": "Retrieve the PIP for a session.",
+        "operationId": "get_session_pip_api_v1_sessions__session_id__pip_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanningInitiationPackage-Output"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Update Session Pip",
+        "description": "Update the PIP for a session (only if status=INITIATION).",
+        "operationId": "update_session_pip_api_v1_sessions__session_id__pip_put",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanningInitiationPackage-Input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanningSession"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/pip/validation": {
+      "get": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Validate Pip",
+        "description": "Validate the PIP for a session.",
+        "operationId": "validate_pip_api_v1_sessions__session_id__pip_validation_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Validate Pip Api V1 Sessions  Session Id  Pip Validation Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/transition": {
+      "post": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Transition Session",
+        "description": "Advance or revert session to a new AFPP state.\n\nBody format:\n{\n    \"target_status\": \"COA_DEVELOPMENT\",\n    \"reason\": \"optional reason for transition\"\n}",
+        "operationId": "transition_session_api_v1_sessions__session_id__transition_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanningSession"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/generate-opord": {
+      "post": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Generate Opord",
+        "description": "Generate OPORD for the session's selected COA.\n\nSession must be in ORDERS_DEVELOPMENT or APPROVED status.",
+        "operationId": "generate_opord_api_v1_sessions__session_id__generate_opord_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Generate Opord Api V1 Sessions  Session Id  Generate Opord Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/stream": {
+      "get": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Stream Session Events",
+        "description": "SSE stream of planning events for a session.\n\nStreams Server-Sent Events for the given session.  In production the\nstream runs indefinitely; pass ``?max_events=N`` to cap the number of\n*post-connected* events \u2014 useful in tests to keep the response finite.",
+        "operationId": "stream_session_events_api_v1_sessions__session_id__stream_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "max_events",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Stop after N events (for testing)",
+              "title": "Max Events"
+            },
+            "description": "Stop after N events (for testing)"
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/analyze": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Analyze Session",
+        "description": "Initiate mission analysis for a session.",
+        "operationId": "analyze_session_api_v1_sessions__session_id__analyze_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Analyze Session Api V1 Sessions  Session Id  Analyze Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/analysis": {
+      "get": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Get Analysis",
+        "description": "Retrieve mission analysis output for a session.",
+        "operationId": "get_analysis_api_v1_sessions__session_id__analysis_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MissionAnalysisOutput-Output"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Update Analysis",
+        "description": "Update mission analysis output (planner confirm/edit).",
+        "operationId": "update_analysis_api_v1_sessions__session_id__analysis_put",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MissionAnalysisOutput-Input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MissionAnalysisOutput-Output"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/develop-coas": {
+      "post": {
+        "tags": [
+          "coas"
+        ],
+        "summary": "Develop Coas",
+        "description": "Develop two COAs (COA_A and COA_B) for the planning session.\nRequires session status to be MISSION_ANALYSIS (analysis confirmed).",
+        "operationId": "develop_coas_api_v1_sessions__session_id__develop_coas_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanningSession"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/coas": {
+      "get": {
+        "tags": [
+          "coas"
+        ],
+        "summary": "Get Coas",
+        "description": "Get all COAs for a session.",
+        "operationId": "get_coas_api_v1_sessions__session_id__coas_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CourseOfAction"
+                  },
+                  "title": "Response Get Coas Api V1 Sessions  Session Id  Coas Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/coas/{coa_id}": {
+      "get": {
+        "tags": [
+          "coas"
+        ],
+        "summary": "Get Coa",
+        "description": "Get a specific COA.",
+        "operationId": "get_coa_api_v1_sessions__session_id__coas__coa_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "coa_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Coa Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseOfAction"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/coa-comparison": {
+      "get": {
+        "tags": [
+          "coas"
+        ],
+        "summary": "Get Coa Comparison",
+        "description": "Get COA comparison report with scoring.",
+        "operationId": "get_coa_comparison_api_v1_sessions__session_id__coa_comparison_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/COAComparisonReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/select-coa": {
+      "post": {
+        "tags": [
+          "coas"
+        ],
+        "summary": "Select Coa",
+        "description": "Planner selects a COA.",
+        "operationId": "select_coa_api_v1_sessions__session_id__select_coa_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "coa_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Coa Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanningSession"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/crew-scheduling": {
+      "get": {
+        "tags": [
+          "coas"
+        ],
+        "summary": "Get Crew Scheduling",
+        "description": "Get crew scheduling results for all COAs.",
+        "operationId": "get_crew_scheduling_api_v1_sessions__session_id__crew_scheduling_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/risk-assessment": {
+      "get": {
+        "tags": [
+          "coas"
+        ],
+        "summary": "Get Risk Assessment",
+        "description": "Get risk assessment results for all COAs.",
+        "operationId": "get_risk_assessment_api_v1_sessions__session_id__risk_assessment_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/conflict-detection": {
+      "get": {
+        "tags": [
+          "coas"
+        ],
+        "summary": "Get Conflict Detection",
+        "description": "Get conflict detection results for all COAs.",
+        "operationId": "get_conflict_detection_api_v1_sessions__session_id__conflict_detection_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/nl/message": {
+      "post": {
+        "tags": [
+          "nl-interface"
+        ],
+        "summary": "Post Nl Message",
+        "description": "Send a natural language message and receive a response.",
+        "operationId": "post_nl_message_api_v1_sessions__session_id__nl_message_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NLMessageRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NLMessageResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/nl/history": {
+      "get": {
+        "tags": [
+          "nl-interface"
+        ],
+        "summary": "Get Nl History",
+        "description": "Get conversation history for a planner.",
+        "operationId": "get_nl_history_api_v1_sessions__session_id__nl_history_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "planner_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "default_planner",
+              "title": "Planner Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Nl History Api V1 Sessions  Session Id  Nl History Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/nl/confirm": {
+      "post": {
+        "tags": [
+          "nl-interface"
+        ],
+        "summary": "Confirm Action",
+        "description": "Confirm a specific pending action by ID.",
+        "operationId": "confirm_action_api_v1_sessions__session_id__nl_confirm_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "planner_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "default_planner",
+              "title": "Planner Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NLConfirmRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NLMessageResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/nl/pending/{action_id}": {
+      "delete": {
+        "tags": [
+          "nl-interface"
+        ],
+        "summary": "Cancel Pending Action",
+        "description": "Cancel a specific pending action.",
+        "operationId": "cancel_pending_action_api_v1_sessions__session_id__nl_pending__action_id__delete",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "action_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Action Id"
+            }
+          },
+          {
+            "name": "planner_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "default_planner",
+              "title": "Planner Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Cancel Pending Action Api V1 Sessions  Session Id  Nl Pending  Action Id  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/fragord": {
+      "post": {
+        "tags": [
+          "fragord"
+        ],
+        "summary": "Create Fragord",
+        "description": "Create a FRAGORD from detected changes.",
+        "operationId": "create_fragord_api_v1_sessions__session_id__fragord_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFRAGORDRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Create Fragord Api V1 Sessions  Session Id  Fragord Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/fragords": {
+      "get": {
+        "tags": [
+          "fragord"
+        ],
+        "summary": "List Fragords",
+        "description": "List all FRAGORDs for a session.",
+        "operationId": "list_fragords_api_v1_sessions__session_id__fragords_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Fragords Api V1 Sessions  Session Id  Fragords Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/fragords/{fragord_id}": {
+      "get": {
+        "tags": [
+          "fragord"
+        ],
+        "summary": "Get Fragord",
+        "description": "Get a specific FRAGORD.",
+        "operationId": "get_fragord_api_v1_sessions__session_id__fragords__fragord_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "fragord_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Fragord Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Fragord Api V1 Sessions  Session Id  Fragords  Fragord Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/fragords/{fragord_id}/apply": {
+      "post": {
+        "tags": [
+          "fragord"
+        ],
+        "summary": "Apply Fragord",
+        "description": "Apply a FRAGORD to the selected COA.",
+        "operationId": "apply_fragord_api_v1_sessions__session_id__fragords__fragord_id__apply_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "fragord_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Fragord Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplyFRAGORDRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Apply Fragord Api V1 Sessions  Session Id  Fragords  Fragord Id  Apply Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "description": "Health check endpoint.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/keys": {
+      "post": {
+        "summary": "Create Admin Key",
+        "description": "Create a new API key (development only).",
+        "operationId": "create_admin_key_api_v1_admin_keys_post",
+        "parameters": [
+          {
+            "name": "client_name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Client Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Create Admin Key Api V1 Admin Keys Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AgentReasoningTrace-Input": {
+        "properties": {
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/SATEntry-Input"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "human_overrides": {
+            "items": {
+              "$ref": "#/components/schemas/HumanOverride"
+            },
+            "type": "array",
+            "title": "Human Overrides"
+          }
+        },
+        "type": "object",
+        "title": "AgentReasoningTrace"
+      },
+      "AgentReasoningTrace-Output": {
+        "properties": {
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/SATEntry-Output"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "human_overrides": {
+            "items": {
+              "$ref": "#/components/schemas/HumanOverride"
+            },
+            "type": "array",
+            "title": "Human Overrides"
+          }
+        },
+        "type": "object",
+        "title": "AgentReasoningTrace"
+      },
+      "AircraftType": {
+        "type": "string",
+        "enum": [
+          "C17",
+          "C5",
+          "KC135",
+          "KC46",
+          "C130"
+        ],
+        "title": "AircraftType"
+      },
+      "AirfieldRef": {
+        "properties": {
+          "icao": {
+            "type": "string",
+            "title": "Icao"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "country_code": {
+            "type": "string",
+            "title": "Country Code"
+          },
+          "elevation_ft": {
+            "type": "integer",
+            "title": "Elevation Ft"
+          },
+          "longest_runway_ft": {
+            "type": "integer",
+            "title": "Longest Runway Ft"
+          },
+          "quality": {
+            "$ref": "#/components/schemas/ReferenceDataQuality"
+          }
+        },
+        "type": "object",
+        "required": [
+          "icao",
+          "name",
+          "country_code",
+          "elevation_ft",
+          "longest_runway_ft",
+          "quality"
+        ],
+        "title": "AirfieldRef"
+      },
+      "AlternativeOption": {
+        "properties": {
+          "option_id": {
+            "type": "string",
+            "title": "Option Id"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "disqualifying_factors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Disqualifying Factors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "description",
+          "score"
+        ],
+        "title": "AlternativeOption"
+      },
+      "ApplyFRAGORDRequest": {
+        "properties": {},
+        "type": "object",
+        "title": "ApplyFRAGORDRequest",
+        "description": "Request to apply a FRAGORD."
+      },
+      "ApprovalEntry": {
+        "properties": {
+          "entry_id": {
+            "type": "string",
+            "title": "Entry Id"
+          },
+          "reviewer_id": {
+            "type": "string",
+            "title": "Reviewer Id"
+          },
+          "reviewer_role": {
+            "type": "string",
+            "title": "Reviewer Role"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "APPROVE",
+              "REJECT",
+              "REQUEST_CHANGES"
+            ],
+            "title": "Decision"
+          },
+          "comments": {
+            "type": "string",
+            "title": "Comments",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "reviewer_id",
+          "reviewer_role",
+          "timestamp",
+          "decision"
+        ],
+        "title": "ApprovalEntry"
+      },
+      "AvailableAssets": {
+        "properties": {
+          "aircraft_types_authorized": {
+            "items": {
+              "$ref": "#/components/schemas/AircraftType"
+            },
+            "type": "array",
+            "title": "Aircraft Types Authorized"
+          },
+          "tail_numbers_available": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tail Numbers Available"
+          },
+          "crew_ids_available": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Crew Ids Available"
+          }
+        },
+        "type": "object",
+        "required": [
+          "aircraft_types_authorized"
+        ],
+        "title": "AvailableAssets"
+      },
+      "CCIR": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "ccir_type": {
+            "$ref": "#/components/schemas/CCIRType"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "associated_decision_point": {
+            "type": "string",
+            "title": "Associated Decision Point"
+          },
+          "current_answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Answer"
+          },
+          "answered_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answered At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ccir_type",
+          "question",
+          "associated_decision_point"
+        ],
+        "title": "CCIR"
+      },
+      "CCIRType": {
+        "type": "string",
+        "enum": [
+          "PIR",
+          "FFIR",
+          "EEI"
+        ],
+        "title": "CCIRType"
+      },
+      "COAComparisonReport": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "coa_scores": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Coa Scores"
+          },
+          "recommended_coa_id": {
+            "type": "string",
+            "title": "Recommended Coa Id"
+          },
+          "recommendation_rationale": {
+            "type": "string",
+            "title": "Recommendation Rationale"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "generated_at",
+          "coa_scores",
+          "recommended_coa_id",
+          "recommendation_rationale"
+        ],
+        "title": "COAComparisonReport",
+        "description": "Report comparing COAs."
+      },
+      "COAMeasures": {
+        "properties": {
+          "mop": {
+            "$ref": "#/components/schemas/MOPMeasures"
+          },
+          "moe": {
+            "$ref": "#/components/schemas/MOEMeasures"
+          },
+          "mos": {
+            "$ref": "#/components/schemas/MOSMeasures"
+          }
+        },
+        "type": "object",
+        "title": "COAMeasures"
+      },
+      "COARevision": {
+        "properties": {
+          "revision_id": {
+            "type": "string",
+            "title": "Revision Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "changed_by": {
+            "type": "string",
+            "title": "Changed By"
+          },
+          "changed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Changed At"
+          },
+          "change_summary": {
+            "type": "string",
+            "title": "Change Summary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "changed_by",
+          "changed_at",
+          "change_summary"
+        ],
+        "title": "COARevision"
+      },
+      "COAScore": {
+        "properties": {
+          "total_score": {
+            "type": "number",
+            "title": "Total Score",
+            "default": 0.0
+          },
+          "criterion_scores": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Criterion Scores"
+          },
+          "ranked_position": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ranked Position"
+          },
+          "recommendation": {
+            "type": "string",
+            "title": "Recommendation",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "COAScore"
+      },
+      "COAStatus": {
+        "type": "string",
+        "enum": [
+          "DRAFT",
+          "UNDER_WARGAME",
+          "WARGAMED",
+          "SELECTED",
+          "REJECTED",
+          "SUPERSEDED"
+        ],
+        "title": "COAStatus"
+      },
+      "CargoItem": {
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "title": "Item Id"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "weight_lbs": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Weight Lbs"
+          },
+          "length_in": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Length In"
+          },
+          "width_in": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Width In"
+          },
+          "height_in": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Height In"
+          },
+          "hazmat": {
+            "type": "boolean",
+            "title": "Hazmat",
+            "default": false
+          },
+          "hazmat_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hazmat Class"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item_id",
+          "description",
+          "weight_lbs",
+          "length_in",
+          "width_in",
+          "height_in"
+        ],
+        "title": "CargoItem"
+      },
+      "ClassificationLevel": {
+        "type": "string",
+        "enum": [
+          "UNCLASSIFIED",
+          "CUI",
+          "SECRET",
+          "TOP_SECRET"
+        ],
+        "title": "ClassificationLevel"
+      },
+      "CommandersIntent": {
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "title": "Purpose"
+          },
+          "end_state": {
+            "type": "string",
+            "title": "End State"
+          },
+          "accepted_risk": {
+            "type": "string",
+            "title": "Accepted Risk"
+          }
+        },
+        "type": "object",
+        "required": [
+          "purpose",
+          "end_state",
+          "accepted_risk"
+        ],
+        "title": "CommandersIntent"
+      },
+      "Constraint": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "hard": {
+            "type": "boolean",
+            "title": "Hard"
+          },
+          "quality": {
+            "$ref": "#/components/schemas/ReferenceDataQuality"
+          }
+        },
+        "type": "object",
+        "required": [
+          "description",
+          "source",
+          "hard",
+          "quality"
+        ],
+        "title": "Constraint"
+      },
+      "CourseOfAction": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "designator": {
+            "type": "string",
+            "title": "Designator",
+            "default": "COA_A"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version",
+            "default": 1
+          },
+          "status": {
+            "$ref": "#/components/schemas/COAStatus",
+            "default": "DRAFT"
+          },
+          "situation_oe_description": {
+            "type": "string",
+            "title": "Situation Oe Description",
+            "default": ""
+          },
+          "situation_adversary_assessment": {
+            "type": "string",
+            "title": "Situation Adversary Assessment",
+            "default": ""
+          },
+          "situation_friendly_forces": {
+            "type": "string",
+            "title": "Situation Friendly Forces",
+            "default": ""
+          },
+          "mission": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MissionStatement"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "commanders_intent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CommandersIntent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "concept_of_operations": {
+            "type": "string",
+            "title": "Concept Of Operations",
+            "default": ""
+          },
+          "tasks_to_subordinates": {
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "type": "array",
+            "title": "Tasks To Subordinates"
+          },
+          "logistics_concept": {
+            "type": "string",
+            "title": "Logistics Concept",
+            "default": ""
+          },
+          "fuel_plan_summary": {
+            "type": "string",
+            "title": "Fuel Plan Summary",
+            "default": ""
+          },
+          "aircraft_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AircraftType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tail_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tail Number"
+          },
+          "crew_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crew Id"
+          },
+          "legs": {
+            "items": {
+              "$ref": "#/components/schemas/MissionLeg"
+            },
+            "type": "array",
+            "title": "Legs"
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ],
+            "title": "Risk Level",
+            "default": "MEDIUM"
+          },
+          "risk_summary": {
+            "type": "string",
+            "title": "Risk Summary",
+            "default": ""
+          },
+          "measures": {
+            "$ref": "#/components/schemas/COAMeasures"
+          },
+          "coa_score": {
+            "$ref": "#/components/schemas/COAScore"
+          },
+          "agent_reasoning": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AgentReasoningTrace-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_by": {
+            "type": "string",
+            "enum": [
+              "HUMAN",
+              "AGENT",
+              "COLLABORATIVE"
+            ],
+            "title": "Created By",
+            "default": "AGENT"
+          },
+          "revision_history": {
+            "items": {
+              "$ref": "#/components/schemas/COARevision"
+            },
+            "type": "array",
+            "title": "Revision History"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id"
+        ],
+        "title": "CourseOfAction"
+      },
+      "CreateFRAGORDRequest": {
+        "properties": {
+          "changes": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Changes"
+          },
+          "issued_by": {
+            "type": "string",
+            "title": "Issued By",
+            "default": "planner"
+          }
+        },
+        "type": "object",
+        "required": [
+          "changes"
+        ],
+        "title": "CreateFRAGORDRequest",
+        "description": "Request to create a FRAGORD."
+      },
+      "EvalCriterion": {
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "title": "Criterion Id"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "weight": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Weight",
+            "default": 0.0
+          },
+          "measurement_approach": {
+            "type": "string",
+            "title": "Measurement Approach"
+          }
+        },
+        "type": "object",
+        "required": [
+          "description",
+          "measurement_approach"
+        ],
+        "title": "EvalCriterion"
+      },
+      "FRAGORD": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "base_coa_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Coa Id"
+          },
+          "base_opord_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Opord Id"
+          },
+          "fragord_number": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Fragord Number",
+            "default": 1
+          },
+          "issued_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Issued At"
+          },
+          "issued_by": {
+            "type": "string",
+            "title": "Issued By",
+            "default": "system"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason",
+            "default": ""
+          },
+          "effective_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Effective Time"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/PlanChange"
+            },
+            "type": "array",
+            "title": "Changes"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "default": ""
+          },
+          "classification": {
+            "$ref": "#/components/schemas/ClassificationLevel",
+            "default": "UNCLASSIFIED"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "changes"
+        ],
+        "title": "FRAGORD",
+        "description": "Fragmentary Order \u2014 communicates changes to an existing COA."
+      },
+      "HQGuidance": {
+        "properties": {
+          "operational_approach": {
+            "type": "string",
+            "title": "Operational Approach"
+          },
+          "planning_order_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planning Order Ref"
+          },
+          "commanders_initial_guidance": {
+            "type": "string",
+            "title": "Commanders Initial Guidance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "operational_approach",
+          "commanders_initial_guidance"
+        ],
+        "title": "HQGuidance"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HumanOverride": {
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "title": "Step Id"
+          },
+          "original": {
+            "title": "Original"
+          },
+          "override": {
+            "title": "Override"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "overridden_by": {
+            "type": "string",
+            "title": "Overridden By"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "step_id",
+          "original",
+          "override",
+          "reason",
+          "overridden_by",
+          "timestamp"
+        ],
+        "title": "HumanOverride"
+      },
+      "MOEMeasures": {
+        "properties": {
+          "fuel_stop_achieved": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fuel Stop Achieved"
+          },
+          "crew_rest_compliant": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crew Rest Compliant"
+          },
+          "all_clearances_obtained": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "All Clearances Obtained"
+          },
+          "contingencies_triggered": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Contingencies Triggered"
+          },
+          "moe_scores": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Moe Scores"
+          }
+        },
+        "type": "object",
+        "title": "MOEMeasures"
+      },
+      "MOPMeasures": {
+        "properties": {
+          "actual_fuel_burn_lbs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Fuel Burn Lbs"
+          },
+          "actual_airspeed_ktas": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Airspeed Ktas"
+          },
+          "actual_payload_fraction": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Payload Fraction"
+          },
+          "fuel_stop_durations_min": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Fuel Stop Durations Min"
+          }
+        },
+        "type": "object",
+        "title": "MOPMeasures"
+      },
+      "MOSMeasures": {
+        "properties": {
+          "on_time_arrival": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On Time Arrival"
+          },
+          "arrival_delta_minutes": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Arrival Delta Minutes"
+          },
+          "payload_delivered": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payload Delivered"
+          },
+          "mission_abort": {
+            "type": "boolean",
+            "title": "Mission Abort",
+            "default": false
+          },
+          "all_pip_constraints_met": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "All Pip Constraints Met"
+          },
+          "all_pip_restraints_honored": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "All Pip Restraints Honored"
+          }
+        },
+        "type": "object",
+        "title": "MOSMeasures"
+      },
+      "MissionAnalysisOutput-Input": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "specified_tasks": {
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "type": "array",
+            "title": "Specified Tasks"
+          },
+          "implied_tasks": {
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "type": "array",
+            "title": "Implied Tasks"
+          },
+          "essential_tasks": {
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "type": "array",
+            "title": "Essential Tasks"
+          },
+          "constraints": {
+            "items": {
+              "$ref": "#/components/schemas/Constraint"
+            },
+            "type": "array",
+            "title": "Constraints"
+          },
+          "restraints": {
+            "items": {
+              "$ref": "#/components/schemas/Restraint"
+            },
+            "type": "array",
+            "title": "Restraints"
+          },
+          "ccirs": {
+            "items": {
+              "$ref": "#/components/schemas/CCIR"
+            },
+            "type": "array",
+            "title": "Ccirs"
+          },
+          "facts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Facts"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          },
+          "problem_statement": {
+            "type": "string",
+            "title": "Problem Statement",
+            "default": ""
+          },
+          "coa_evaluation_criteria": {
+            "items": {
+              "$ref": "#/components/schemas/EvalCriterion"
+            },
+            "type": "array",
+            "title": "Coa Evaluation Criteria"
+          },
+          "agent_reasoning": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AgentReasoningTrace-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confirmed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmed By"
+          },
+          "confirmed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id"
+        ],
+        "title": "MissionAnalysisOutput"
+      },
+      "MissionAnalysisOutput-Output": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "specified_tasks": {
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "type": "array",
+            "title": "Specified Tasks"
+          },
+          "implied_tasks": {
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "type": "array",
+            "title": "Implied Tasks"
+          },
+          "essential_tasks": {
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "type": "array",
+            "title": "Essential Tasks"
+          },
+          "constraints": {
+            "items": {
+              "$ref": "#/components/schemas/Constraint"
+            },
+            "type": "array",
+            "title": "Constraints"
+          },
+          "restraints": {
+            "items": {
+              "$ref": "#/components/schemas/Restraint"
+            },
+            "type": "array",
+            "title": "Restraints"
+          },
+          "ccirs": {
+            "items": {
+              "$ref": "#/components/schemas/CCIR"
+            },
+            "type": "array",
+            "title": "Ccirs"
+          },
+          "facts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Facts"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          },
+          "problem_statement": {
+            "type": "string",
+            "title": "Problem Statement",
+            "default": ""
+          },
+          "coa_evaluation_criteria": {
+            "items": {
+              "$ref": "#/components/schemas/EvalCriterion"
+            },
+            "type": "array",
+            "title": "Coa Evaluation Criteria"
+          },
+          "agent_reasoning": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AgentReasoningTrace-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confirmed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmed By"
+          },
+          "confirmed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id"
+        ],
+        "title": "MissionAnalysisOutput"
+      },
+      "MissionLeg": {
+        "properties": {
+          "leg_number": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Leg Number"
+          },
+          "departure_icao": {
+            "type": "string",
+            "title": "Departure Icao"
+          },
+          "arrival_icao": {
+            "type": "string",
+            "title": "Arrival Icao"
+          },
+          "departure_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Departure Time"
+          },
+          "arrival_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Arrival Time"
+          },
+          "altitude_ft": {
+            "type": "integer",
+            "title": "Altitude Ft"
+          },
+          "airspeed_ktas": {
+            "type": "integer",
+            "title": "Airspeed Ktas"
+          },
+          "distance_nm": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Distance Nm"
+          },
+          "fuel_burn_lbs": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Fuel Burn Lbs"
+          },
+          "hazards": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Hazards"
+          },
+          "special_requirements": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Special Requirements"
+          }
+        },
+        "type": "object",
+        "required": [
+          "leg_number",
+          "departure_icao",
+          "arrival_icao",
+          "departure_time",
+          "arrival_time",
+          "altitude_ft",
+          "airspeed_ktas",
+          "distance_nm",
+          "fuel_burn_lbs"
+        ],
+        "title": "MissionLeg"
+      },
+      "MissionPriority": {
+        "type": "string",
+        "enum": [
+          "URGENT",
+          "ROUTINE",
+          "TRAINING"
+        ],
+        "title": "MissionPriority"
+      },
+      "MissionStatement": {
+        "properties": {
+          "who": {
+            "type": "string",
+            "title": "Who"
+          },
+          "what": {
+            "type": "string",
+            "title": "What"
+          },
+          "when": {
+            "type": "string",
+            "title": "When"
+          },
+          "where": {
+            "type": "string",
+            "title": "Where"
+          },
+          "why": {
+            "type": "string",
+            "title": "Why"
+          }
+        },
+        "type": "object",
+        "required": [
+          "who",
+          "what",
+          "when",
+          "where",
+          "why"
+        ],
+        "title": "MissionStatement"
+      },
+      "NLConfirmRequest": {
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "title": "Action Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action_id"
+        ],
+        "title": "NLConfirmRequest",
+        "description": "Request to confirm a pending action."
+      },
+      "NLMessageRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "planner_id": {
+            "type": "string",
+            "title": "Planner Id",
+            "default": "default_planner"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "NLMessageRequest",
+        "description": "Request body for sending NL message."
+      },
+      "NLMessageResponse": {
+        "properties": {
+          "response_text": {
+            "type": "string",
+            "title": "Response Text"
+          },
+          "pending_action": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PendingAction"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "action_executed": {
+            "type": "boolean",
+            "title": "Action Executed",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "response_text"
+        ],
+        "title": "NLMessageResponse",
+        "description": "Response body for NL message."
+      },
+      "PassengerManifest": {
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Count"
+          },
+          "special_needs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Special Needs"
+          },
+          "clearance_level": {
+            "$ref": "#/components/schemas/ClassificationLevel",
+            "default": "UNCLASSIFIED"
+          }
+        },
+        "type": "object",
+        "required": [
+          "count"
+        ],
+        "title": "PassengerManifest"
+      },
+      "PayloadSpec-Input": {
+        "properties": {
+          "cargo_items": {
+            "items": {
+              "$ref": "#/components/schemas/CargoItem"
+            },
+            "type": "array",
+            "title": "Cargo Items"
+          },
+          "passengers": {
+            "$ref": "#/components/schemas/PassengerManifest"
+          },
+          "total_weight_lbs": {
+            "type": "number",
+            "title": "Total Weight Lbs"
+          },
+          "total_volume_cuft": {
+            "type": "number",
+            "title": "Total Volume Cuft"
+          }
+        },
+        "type": "object",
+        "required": [
+          "passengers",
+          "total_weight_lbs",
+          "total_volume_cuft"
+        ],
+        "title": "PayloadSpec"
+      },
+      "PayloadSpec-Output": {
+        "properties": {
+          "cargo_items": {
+            "items": {
+              "$ref": "#/components/schemas/CargoItem"
+            },
+            "type": "array",
+            "title": "Cargo Items"
+          },
+          "passengers": {
+            "$ref": "#/components/schemas/PassengerManifest"
+          },
+          "total_weight_lbs": {
+            "type": "number",
+            "title": "Total Weight Lbs"
+          },
+          "total_volume_cuft": {
+            "type": "number",
+            "title": "Total Volume Cuft"
+          }
+        },
+        "type": "object",
+        "required": [
+          "passengers",
+          "total_weight_lbs",
+          "total_volume_cuft"
+        ],
+        "title": "PayloadSpec"
+      },
+      "PendingAction": {
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "title": "Action Id"
+          },
+          "action_type": {
+            "type": "string",
+            "title": "Action Type"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action_type",
+          "description"
+        ],
+        "title": "PendingAction",
+        "description": "An action awaiting planner confirmation."
+      },
+      "PlanChange": {
+        "properties": {
+          "change_type": {
+            "type": "string",
+            "title": "Change Type"
+          },
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "old_value": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Old Value"
+          },
+          "new_value": {
+            "title": "New Value"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason",
+            "default": ""
+          },
+          "field_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field Path"
+          },
+          "change_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "change_type",
+          "field",
+          "new_value"
+        ],
+        "title": "PlanChange",
+        "description": "A single change in a FRAGORD."
+      },
+      "PlanningInitiationPackage-Input": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "classification": {
+            "$ref": "#/components/schemas/ClassificationLevel",
+            "default": "UNCLASSIFIED"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/MissionPriority"
+          },
+          "hq_guidance": {
+            "$ref": "#/components/schemas/HQGuidance"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/PayloadSpec-Input"
+          },
+          "routing": {
+            "$ref": "#/components/schemas/RoutingSpec-Input"
+          },
+          "timing": {
+            "$ref": "#/components/schemas/TimingSpec"
+          },
+          "constraints": {
+            "items": {
+              "$ref": "#/components/schemas/Constraint"
+            },
+            "type": "array",
+            "title": "Constraints"
+          },
+          "restraints": {
+            "items": {
+              "$ref": "#/components/schemas/Restraint"
+            },
+            "type": "array",
+            "title": "Restraints"
+          },
+          "available_assets": {
+            "$ref": "#/components/schemas/AvailableAssets"
+          },
+          "requester_unit": {
+            "type": "string",
+            "title": "Requester Unit"
+          },
+          "requester_contact": {
+            "type": "string",
+            "title": "Requester Contact"
+          },
+          "requester_authority": {
+            "type": "string",
+            "title": "Requester Authority"
+          }
+        },
+        "type": "object",
+        "required": [
+          "priority",
+          "hq_guidance",
+          "payload",
+          "routing",
+          "timing",
+          "available_assets",
+          "requester_unit",
+          "requester_contact",
+          "requester_authority"
+        ],
+        "title": "PlanningInitiationPackage"
+      },
+      "PlanningInitiationPackage-Output": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "classification": {
+            "$ref": "#/components/schemas/ClassificationLevel",
+            "default": "UNCLASSIFIED"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/MissionPriority"
+          },
+          "hq_guidance": {
+            "$ref": "#/components/schemas/HQGuidance"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/PayloadSpec-Output"
+          },
+          "routing": {
+            "$ref": "#/components/schemas/RoutingSpec-Output"
+          },
+          "timing": {
+            "$ref": "#/components/schemas/TimingSpec"
+          },
+          "constraints": {
+            "items": {
+              "$ref": "#/components/schemas/Constraint"
+            },
+            "type": "array",
+            "title": "Constraints"
+          },
+          "restraints": {
+            "items": {
+              "$ref": "#/components/schemas/Restraint"
+            },
+            "type": "array",
+            "title": "Restraints"
+          },
+          "available_assets": {
+            "$ref": "#/components/schemas/AvailableAssets"
+          },
+          "requester_unit": {
+            "type": "string",
+            "title": "Requester Unit"
+          },
+          "requester_contact": {
+            "type": "string",
+            "title": "Requester Contact"
+          },
+          "requester_authority": {
+            "type": "string",
+            "title": "Requester Authority"
+          }
+        },
+        "type": "object",
+        "required": [
+          "priority",
+          "hq_guidance",
+          "payload",
+          "routing",
+          "timing",
+          "available_assets",
+          "requester_unit",
+          "requester_contact",
+          "requester_authority"
+        ],
+        "title": "PlanningInitiationPackage"
+      },
+      "PlanningSession": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "classification": {
+            "$ref": "#/components/schemas/ClassificationLevel"
+          },
+          "pip_id": {
+            "type": "string",
+            "title": "Pip Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SessionStatus",
+            "default": "INITIATION"
+          },
+          "mission_analysis_output": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MissionAnalysisOutput-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "courses_of_action": {
+            "items": {
+              "$ref": "#/components/schemas/CourseOfAction"
+            },
+            "type": "array",
+            "title": "Courses Of Action"
+          },
+          "selected_coa_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Coa Id"
+          },
+          "approved_opord": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved Opord"
+          },
+          "fragords": {
+            "items": {
+              "$ref": "#/components/schemas/FRAGORD"
+            },
+            "type": "array",
+            "title": "Fragords"
+          },
+          "approval_chain": {
+            "items": {
+              "$ref": "#/components/schemas/ApprovalEntry"
+            },
+            "type": "array",
+            "title": "Approval Chain"
+          },
+          "created_by": {
+            "type": "string",
+            "title": "Created By"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "classification",
+          "pip_id",
+          "created_by"
+        ],
+        "title": "PlanningSession"
+      },
+      "ReferenceDataQuality": {
+        "properties": {
+          "timeliness": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timeliness"
+          },
+          "lineage": {
+            "type": "string",
+            "title": "Lineage"
+          },
+          "fidelity": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Fidelity"
+          },
+          "validity": {
+            "type": "boolean",
+            "title": "Validity"
+          },
+          "linkage": {
+            "type": "string",
+            "title": "Linkage"
+          },
+          "storage": {
+            "type": "string",
+            "title": "Storage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "timeliness",
+          "lineage",
+          "fidelity",
+          "validity",
+          "linkage",
+          "storage"
+        ],
+        "title": "ReferenceDataQuality"
+      },
+      "ReferenceDataRef": {
+        "properties": {
+          "data_type": {
+            "type": "string",
+            "title": "Data Type"
+          },
+          "record_id": {
+            "type": "string",
+            "title": "Record Id"
+          },
+          "quality_score": {
+            "type": "number",
+            "title": "Quality Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data_type",
+          "record_id",
+          "quality_score"
+        ],
+        "title": "ReferenceDataRef"
+      },
+      "Restraint": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "hard": {
+            "type": "boolean",
+            "title": "Hard"
+          },
+          "quality": {
+            "$ref": "#/components/schemas/ReferenceDataQuality"
+          }
+        },
+        "type": "object",
+        "required": [
+          "description",
+          "source",
+          "hard",
+          "quality"
+        ],
+        "title": "Restraint"
+      },
+      "RoutingSpec-Input": {
+        "properties": {
+          "origin": {
+            "$ref": "#/components/schemas/AirfieldRef"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/AirfieldRef"
+          },
+          "alternates": {
+            "items": {
+              "$ref": "#/components/schemas/AirfieldRef"
+            },
+            "type": "array",
+            "title": "Alternates"
+          },
+          "waypoints": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Waypoints"
+          },
+          "distance_nm": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Distance Nm"
+          }
+        },
+        "type": "object",
+        "required": [
+          "origin",
+          "destination",
+          "distance_nm"
+        ],
+        "title": "RoutingSpec"
+      },
+      "RoutingSpec-Output": {
+        "properties": {
+          "origin": {
+            "$ref": "#/components/schemas/AirfieldRef"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/AirfieldRef"
+          },
+          "alternates": {
+            "items": {
+              "$ref": "#/components/schemas/AirfieldRef"
+            },
+            "type": "array",
+            "title": "Alternates"
+          },
+          "waypoints": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Waypoints"
+          },
+          "distance_nm": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Distance Nm"
+          }
+        },
+        "type": "object",
+        "required": [
+          "origin",
+          "destination",
+          "distance_nm"
+        ],
+        "title": "RoutingSpec"
+      },
+      "SATEntry-Input": {
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "title": "Step Id"
+          },
+          "agent_id": {
+            "type": "string",
+            "title": "Agent Id"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "inputs_observed": {
+            "$ref": "#/components/schemas/SATInputsObserved"
+          },
+          "interpretation": {
+            "type": "string",
+            "title": "Interpretation"
+          },
+          "constraints_binding": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Constraints Binding"
+          },
+          "alternatives_evaluated": {
+            "items": {
+              "$ref": "#/components/schemas/AlternativeOption"
+            },
+            "type": "array",
+            "title": "Alternatives Evaluated"
+          },
+          "selected_option_id": {
+            "type": "string",
+            "title": "Selected Option Id",
+            "default": ""
+          },
+          "selection_rationale": {
+            "type": "string",
+            "title": "Selection Rationale"
+          },
+          "projected_outcome": {
+            "type": "string",
+            "title": "Projected Outcome"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "default": 0.5
+          },
+          "risk_flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Risk Flags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "agent_id",
+          "action",
+          "inputs_observed",
+          "interpretation",
+          "selection_rationale",
+          "projected_outcome"
+        ],
+        "title": "SATEntry"
+      },
+      "SATEntry-Output": {
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "title": "Step Id"
+          },
+          "agent_id": {
+            "type": "string",
+            "title": "Agent Id"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "inputs_observed": {
+            "$ref": "#/components/schemas/SATInputsObserved"
+          },
+          "interpretation": {
+            "type": "string",
+            "title": "Interpretation"
+          },
+          "constraints_binding": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Constraints Binding"
+          },
+          "alternatives_evaluated": {
+            "items": {
+              "$ref": "#/components/schemas/AlternativeOption"
+            },
+            "type": "array",
+            "title": "Alternatives Evaluated"
+          },
+          "selected_option_id": {
+            "type": "string",
+            "title": "Selected Option Id",
+            "default": ""
+          },
+          "selection_rationale": {
+            "type": "string",
+            "title": "Selection Rationale"
+          },
+          "projected_outcome": {
+            "type": "string",
+            "title": "Projected Outcome"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "default": 0.5
+          },
+          "risk_flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Risk Flags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "agent_id",
+          "action",
+          "inputs_observed",
+          "interpretation",
+          "selection_rationale",
+          "projected_outcome"
+        ],
+        "title": "SATEntry"
+      },
+      "SATInputsObserved": {
+        "properties": {
+          "constraints_in_scope": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Constraints In Scope"
+          },
+          "restraints_in_scope": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Restraints In Scope"
+          },
+          "reference_data_used": {
+            "items": {
+              "$ref": "#/components/schemas/ReferenceDataRef"
+            },
+            "type": "array",
+            "title": "Reference Data Used"
+          },
+          "prior_step_summary": {
+            "type": "string",
+            "title": "Prior Step Summary",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "SATInputsObserved"
+      },
+      "SessionStatus": {
+        "type": "string",
+        "enum": [
+          "INITIATION",
+          "MISSION_ANALYSIS",
+          "COA_DEVELOPMENT",
+          "COA_WARGAMING",
+          "COA_COMPARISON",
+          "COA_APPROVAL",
+          "ORDERS_DEVELOPMENT",
+          "APPROVED",
+          "EXECUTED",
+          "CANCELLED"
+        ],
+        "title": "SessionStatus"
+      },
+      "Task": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "title": "Task Id"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "task_type": {
+            "type": "string",
+            "enum": [
+              "SPECIFIED",
+              "IMPLIED",
+              "ESSENTIAL"
+            ],
+            "title": "Task Type"
+          },
+          "assigned_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned To"
+          }
+        },
+        "type": "object",
+        "required": [
+          "description",
+          "task_type"
+        ],
+        "title": "Task"
+      },
+      "TimingSpec": {
+        "properties": {
+          "earliest_departure": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Earliest Departure"
+          },
+          "required_arrival": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Required Arrival"
+          },
+          "hard_deadline": {
+            "type": "boolean",
+            "title": "Hard Deadline",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "earliest_departure",
+          "required_arrival"
+        ],
+        "title": "TimingSpec"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

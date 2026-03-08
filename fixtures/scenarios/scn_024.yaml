@@ -1,0 +1,20 @@
+scenario_id: SCN-024
+name: Degraded Asset with Partial Clearance
+dimension_mission_approach: direct_routing
+dimension_atmospheric: standard
+dimension_asset_availability: degraded_asset
+dimension_clearance_status: partial_clearance
+pip_fixture: transatlantic_standard
+anomalies:
+- type: ENGINE_DEGRADATION
+  leg_index: 0
+  magnitude: 0.8
+  trigger_at_pct: 0.6
+- type: GROUND_DELAY
+  leg_index: 0
+  magnitude: 1.0
+  trigger_at_pct: 0.0
+expected_outcomes:
+  mission_success: true
+  max_total_flight_hours: 15.0
+  min_payload_delivered_pct: 0.95

@@ -1,0 +1,12 @@
+scenario_id: SCN-021
+name: Fuel Stop Route - Clearance Denied at Departure
+dimension_mission_approach: fuel_stop_routing
+dimension_atmospheric: standard
+dimension_asset_availability: full
+dimension_clearance_status: denied
+pip_fixture: transatlantic_c17only
+anomalies: []
+expected_outcomes:
+  mission_success: false
+  max_total_flight_hours: 1.0
+  min_payload_delivered_pct: 0.0

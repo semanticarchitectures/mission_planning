@@ -1,0 +1,16 @@
+scenario_id: "SCN-011"
+name: "Partial Payload Offload - Customs Hold"
+dimension_mission_approach: "fuel_stop_routing"
+dimension_atmospheric: "standard"
+dimension_asset_availability: "full"
+dimension_clearance_status: "partial_clearance"
+pip_fixture: "transatlantic_c17only"
+anomalies:
+  - type: PAYLOAD_OFFLOAD
+    leg_index: 1
+    magnitude: 5.0
+    trigger_at_pct: 0.95
+expected_outcomes:
+  mission_success: true
+  max_total_flight_hours: 18.0
+  min_payload_delivered_pct: 0.90

@@ -1,0 +1,18 @@
+scenario_id: "SCN-003"
+description: "Transatlantic with headwind on leg 1"
+run_matrix:
+  mission_approach: "direct_routing"
+  atmospheric_condition: "headwind"
+  asset_availability: "full_fleet"
+  clearance_status: "all_valid"
+pip_fixture: "fixtures/pip/transatlantic_standard.json"
+anomalies:
+  - type: "headwind"
+    leg: 1
+    severity: "LOW"
+    description: "20kt headwind component on leg 1, 10% fuel burn penalty"
+acceptance_criteria:
+  mos:
+    mission_abort: false
+  mop:
+    min_fuel_remaining_lbs: 3000

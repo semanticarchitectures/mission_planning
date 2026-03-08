@@ -1,0 +1,121 @@
+{
+  "id": "pip-transatlantic-c17only",
+  "created_at": "2026-03-07T10:00:00Z",
+  "classification": "UNCLASSIFIED",
+  "priority": "ROUTINE",
+  "hq_guidance": {
+    "operational_approach": "standard_airlift",
+    "planning_order_ref": null,
+    "commanders_initial_guidance": "Execute standard transatlantic airlift mission with full fleet available."
+  },
+  "payload": {
+    "cargo_items": [
+      {
+        "item_id": "cargo-001",
+        "description": "Military equipment",
+        "weight_lbs": 80000.0,
+        "length_in": 240.0,
+        "width_in": 120.0,
+        "height_in": 96.0,
+        "hazmat": false,
+        "hazmat_class": null
+      }
+    ],
+    "passengers": {
+      "count": 0,
+      "special_needs": [],
+      "clearance_level": "UNCLASSIFIED"
+    },
+    "total_weight_lbs": 80000.0,
+    "total_volume_cuft": 1920.0
+  },
+  "routing": {
+    "origin": {
+      "icao": "KDOV",
+      "name": "Dover Air Force Base",
+      "country_code": "US",
+      "elevation_ft": 32,
+      "longest_runway_ft": 10000,
+      "quality": {
+        "timeliness": "2026-03-07T00:00:00Z",
+        "lineage": "ICAO",
+        "fidelity": 0.99,
+        "validity": true,
+        "linkage": "verified",
+        "storage": "aviation_db"
+      }
+    },
+    "destination": {
+      "icao": "LICZ",
+      "name": "Catania",
+      "country_code": "IT",
+      "elevation_ft": 18,
+      "longest_runway_ft": 11483,
+      "quality": {
+        "timeliness": "2026-03-07T00:00:00Z",
+        "lineage": "ICAO",
+        "fidelity": 0.99,
+        "validity": true,
+        "linkage": "verified",
+        "storage": "aviation_db"
+      }
+    },
+    "alternates": [],
+    "waypoints": [],
+    "distance_nm": 4576.0
+  },
+  "timing": {
+    "earliest_departure": "2026-03-08T06:00:00Z",
+    "required_arrival": "2026-03-09T18:00:00Z",
+    "hard_deadline": false
+  },
+  "constraints": [
+    {
+      "id": "constraint-001",
+      "description": "All flights must comply with EASA regulations",
+      "source": "EASA_regulations",
+      "hard": true,
+      "quality": {
+        "timeliness": "2026-03-07T00:00:00Z",
+        "lineage": "regulatory",
+        "fidelity": 1.0,
+        "validity": true,
+        "linkage": "verified",
+        "storage": "regulatory_db"
+      }
+    }
+  ],
+  "restraints": [
+    {
+      "id": "restraint-001",
+      "description": "Avoid flying over certain countries due to airspace restrictions",
+      "source": "HQ_guidance",
+      "hard": false,
+      "quality": {
+        "timeliness": "2026-03-07T00:00:00Z",
+        "lineage": "command",
+        "fidelity": 0.95,
+        "validity": true,
+        "linkage": "planning_order",
+        "storage": "operational_db"
+      }
+    }
+  ],
+  "available_assets": {
+    "aircraft_types_authorized": [
+      "C17"
+    ],
+    "tail_numbers_available": [
+      "70-0017",
+      "87-0007"
+    ],
+    "crew_ids_available": [
+      "crew-001",
+      "crew-002",
+      "crew-003"
+    ]
+  },
+  "requester_unit": "USAF Transportation Command",
+  "requester_contact": "Colonel Smith, HQ TRANSCOM",
+  "requester_authority": "TRANSCOM Operations"
+}

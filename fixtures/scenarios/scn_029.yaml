@@ -1,0 +1,12 @@
+scenario_id: SCN-029
+name: C5 Clearance Denied
+dimension_mission_approach: direct_routing
+dimension_atmospheric: standard
+dimension_asset_availability: c5_only
+dimension_clearance_status: denied
+pip_fixture: transatlantic_light
+anomalies: []
+expected_outcomes:
+  mission_success: false
+  max_total_flight_hours: 1.0
+  min_payload_delivered_pct: 0.0

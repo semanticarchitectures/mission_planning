@@ -1,0 +1,16 @@
+scenario_id: "SCN-009"
+name: "Fuel System Anomaly - C17 Fuel Stop Route"
+dimension_mission_approach: "fuel_stop_routing"
+dimension_atmospheric: "standard"
+dimension_asset_availability: "degraded_asset"
+dimension_clearance_status: "pre_cleared"
+pip_fixture: "transatlantic_c17only"
+anomalies:
+  - type: FUEL_LEAK
+    leg_index: 0
+    magnitude: 3.0
+    trigger_at_pct: 0.4
+expected_outcomes:
+  mission_success: true
+  max_total_flight_hours: 20.0
+  min_payload_delivered_pct: 0.90

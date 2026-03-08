@@ -1,0 +1,15 @@
+scenario_id: "SCN-004"
+description: "C17-only availability - forced fuel stop"
+run_matrix:
+  mission_approach: "fuel_stop"
+  atmospheric_condition: "clear"
+  asset_availability: "c17_only"
+  clearance_status: "all_valid"
+pip_fixture: "fixtures/pip/transatlantic_c17only.json"
+anomalies: []
+acceptance_criteria:
+  mos:
+    payload_delivered: true
+    mission_abort: false
+  moe:
+    fuel_stop_achieved: true

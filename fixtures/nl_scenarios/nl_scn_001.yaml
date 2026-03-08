@@ -1,0 +1,12 @@
+scenario_id: NL-SCN-001
+name: Natural Language PIP Intake - Departure Time Update
+description: Planner updates departure time via NL
+turns:
+  - role: planner
+    text: "Update the earliest departure time to 0600Z tomorrow"
+    expected_intent: UPDATE_TIMING
+    expect_pending: true
+  - role: planner
+    text: "yes"
+    expected_intent: CONFIRM_ACTION
+    expect_action_executed: true

@@ -1,0 +1,1 @@
+"""Planning API FastAPI application."""
